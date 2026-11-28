@@ -1,0 +1,482 @@
+[
+  {
+    "pool": "cpu",
+    "train_minutes": 4320,
+    "test_minutes": 1440,
+    "jobs": 36905,
+    "test_start_minute": 4320,
+    "capacity": 10,
+    "startup_minutes": 2,
+    "hourly_budget": 210,
+    "forecast": {
+      "ridge_mae": 4.266,
+      "persistence_mae": 7.384
+    },
+    "equal_spend": {
+      "reactive": {
+        "worker_minutes": 5040,
+        "ready_minutes": 4185,
+        "queue_job_minutes": 27192,
+        "p95_backlog": 81,
+        "peak_backlog": 128,
+        "final_backlog": 31,
+        "completed": 36874,
+        "quota_forced_up_minutes": 18
+      },
+      "persistence": {
+        "worker_minutes": 5040,
+        "ready_minutes": 4351,
+        "queue_job_minutes": 17118,
+        "p95_backlog": 71,
+        "peak_backlog": 118,
+        "final_backlog": 17,
+        "completed": 36888,
+        "quota_forced_up_minutes": 16
+      },
+      "predictive": {
+        "worker_minutes": 5040,
+        "ready_minutes": 4470,
+        "queue_job_minutes": 4392,
+        "p95_backlog": 19,
+        "peak_backlog": 75,
+        "final_backlog": 8,
+        "completed": 36897,
+        "quota_forced_up_minutes": 20
+      }
+    },
+    "unconstrained": {
+      "reactive": {
+        "worker_minutes": 4935,
+        "ready_minutes": 4211,
+        "queue_job_minutes": 23220,
+        "p95_backlog": 79,
+        "peak_backlog": 128,
+        "final_backlog": 8,
+        "completed": 36897,
+        "quota_forced_up_minutes": 0
+      },
+      "persistence": {
+        "worker_minutes": 4998,
+        "ready_minutes": 4411,
+        "queue_job_minutes": 13146,
+        "p95_backlog": 67,
+        "peak_backlog": 118,
+        "final_backlog": 8,
+        "completed": 36897,
+        "quota_forced_up_minutes": 0
+      },
+      "predictive": {
+        "worker_minutes": 4888,
+        "ready_minutes": 4509,
+        "queue_job_minutes": 2316,
+        "p95_backlog": 10,
+        "peak_backlog": 44,
+        "final_backlog": 8,
+        "completed": 36897,
+        "quota_forced_up_minutes": 0
+      }
+    },
+    "profile": "periodic",
+    "seed": 7
+  },
+  {
+    "pool": "cpu",
+    "train_minutes": 4320,
+    "test_minutes": 1440,
+    "jobs": 36600,
+    "test_start_minute": 4320,
+    "capacity": 10,
+    "startup_minutes": 2,
+    "hourly_budget": 210,
+    "forecast": {
+      "ridge_mae": 4.295,
+      "persistence_mae": 7.452
+    },
+    "equal_spend": {
+      "reactive": {
+        "worker_minutes": 5040,
+        "ready_minutes": 4050,
+        "queue_job_minutes": 84740,
+        "p95_backlog": 264,
+        "peak_backlog": 405,
+        "final_backlog": 23,
+        "completed": 36577,
+        "quota_forced_up_minutes": 8
+      },
+      "persistence": {
+        "worker_minutes": 5040,
+        "ready_minutes": 4337,
+        "queue_job_minutes": 16390,
+        "p95_backlog": 66,
+        "peak_backlog": 121,
+        "final_backlog": 0,
+        "completed": 36600,
+        "quota_forced_up_minutes": 15
+      },
+      "predictive": {
+        "worker_minutes": 5040,
+        "ready_minutes": 4450,
+        "queue_job_minutes": 4148,
+        "p95_backlog": 17,
+        "peak_backlog": 69,
+        "final_backlog": 0,
+        "completed": 36600,
+        "quota_forced_up_minutes": 22
+      }
+    },
+    "unconstrained": {
+      "reactive": {
+        "worker_minutes": 5005,
+        "ready_minutes": 4202,
+        "queue_job_minutes": 23276,
+        "p95_backlog": 86,
+        "peak_backlog": 142,
+        "final_backlog": 0,
+        "completed": 36600,
+        "quota_forced_up_minutes": 0
+      },
+      "persistence": {
+        "worker_minutes": 5002,
+        "ready_minutes": 4386,
+        "queue_job_minutes": 13639,
+        "p95_backlog": 66,
+        "peak_backlog": 121,
+        "final_backlog": 0,
+        "completed": 36600,
+        "quota_forced_up_minutes": 0
+      },
+      "predictive": {
+        "worker_minutes": 4863,
+        "ready_minutes": 4476,
+        "queue_job_minutes": 2102,
+        "p95_backlog": 9,
+        "peak_backlog": 32,
+        "final_backlog": 0,
+        "completed": 36600,
+        "quota_forced_up_minutes": 0
+      }
+    },
+    "profile": "periodic",
+    "seed": 23
+  },
+  {
+    "pool": "cpu",
+    "train_minutes": 4320,
+    "test_minutes": 1440,
+    "jobs": 36657,
+    "test_start_minute": 4320,
+    "capacity": 10,
+    "startup_minutes": 2,
+    "hourly_budget": 210,
+    "forecast": {
+      "ridge_mae": 4.21,
+      "persistence_mae": 7.449
+    },
+    "equal_spend": {
+      "reactive": {
+        "worker_minutes": 5040,
+        "ready_minutes": 4001,
+        "queue_job_minutes": 161895,
+        "p95_backlog": 475,
+        "peak_backlog": 576,
+        "final_backlog": 201,
+        "completed": 36456,
+        "quota_forced_up_minutes": 8
+      },
+      "persistence": {
+        "worker_minutes": 5040,
+        "ready_minutes": 4327,
+        "queue_job_minutes": 18488,
+        "p95_backlog": 72,
+        "peak_backlog": 110,
+        "final_backlog": 51,
+        "completed": 36606,
+        "quota_forced_up_minutes": 14
+      },
+      "predictive": {
+        "worker_minutes": 5040,
+        "ready_minutes": 4448,
+        "queue_job_minutes": 3735,
+        "p95_backlog": 16,
+        "peak_backlog": 46,
+        "final_backlog": 0,
+        "completed": 36657,
+        "quota_forced_up_minutes": 21
+      }
+    },
+    "unconstrained": {
+      "reactive": {
+        "worker_minutes": 4998,
+        "ready_minutes": 4197,
+        "queue_job_minutes": 23633,
+        "p95_backlog": 83,
+        "peak_backlog": 160,
+        "final_backlog": 0,
+        "completed": 36657,
+        "quota_forced_up_minutes": 0
+      },
+      "persistence": {
+        "worker_minutes": 5014,
+        "ready_minutes": 4400,
+        "queue_job_minutes": 13788,
+        "p95_backlog": 66,
+        "peak_backlog": 110,
+        "final_backlog": 0,
+        "completed": 36657,
+        "quota_forced_up_minutes": 0
+      },
+      "predictive": {
+        "worker_minutes": 4876,
+        "ready_minutes": 4488,
+        "queue_job_minutes": 2126,
+        "p95_backlog": 11,
+        "peak_backlog": 35,
+        "final_backlog": 0,
+        "completed": 36657,
+        "quota_forced_up_minutes": 0
+      }
+    },
+    "profile": "periodic",
+    "seed": 91
+  },
+  {
+    "pool": "cpu",
+    "train_minutes": 4320,
+    "test_minutes": 1440,
+    "jobs": 29281,
+    "test_start_minute": 4320,
+    "capacity": 10,
+    "startup_minutes": 2,
+    "hourly_budget": 210,
+    "forecast": {
+      "ridge_mae": 7.668,
+      "persistence_mae": 7.983
+    },
+    "equal_spend": {
+      "reactive": {
+        "worker_minutes": 5040,
+        "ready_minutes": 3909,
+        "queue_job_minutes": 87181,
+        "p95_backlog": 401,
+        "peak_backlog": 676,
+        "final_backlog": 0,
+        "completed": 29281,
+        "quota_forced_up_minutes": 48
+      },
+      "persistence": {
+        "worker_minutes": 5040,
+        "ready_minutes": 3999,
+        "queue_job_minutes": 63499,
+        "p95_backlog": 337,
+        "peak_backlog": 513,
+        "final_backlog": 0,
+        "completed": 29281,
+        "quota_forced_up_minutes": 53
+      },
+      "predictive": {
+        "worker_minutes": 5040,
+        "ready_minutes": 4007,
+        "queue_job_minutes": 59007,
+        "p95_backlog": 322,
+        "peak_backlog": 466,
+        "final_backlog": 0,
+        "completed": 29281,
+        "quota_forced_up_minutes": 59
+      }
+    },
+    "unconstrained": {
+      "reactive": {
+        "worker_minutes": 4491,
+        "ready_minutes": 3674,
+        "queue_job_minutes": 15833,
+        "p95_backlog": 97,
+        "peak_backlog": 228,
+        "final_backlog": 0,
+        "completed": 29281,
+        "quota_forced_up_minutes": 0
+      },
+      "persistence": {
+        "worker_minutes": 4300,
+        "ready_minutes": 3726,
+        "queue_job_minutes": 14198,
+        "p95_backlog": 84,
+        "peak_backlog": 210,
+        "final_backlog": 0,
+        "completed": 29281,
+        "quota_forced_up_minutes": 0
+      },
+      "predictive": {
+        "worker_minutes": 4199,
+        "ready_minutes": 3682,
+        "queue_job_minutes": 16369,
+        "p95_backlog": 98,
+        "peak_backlog": 218,
+        "final_backlog": 0,
+        "completed": 29281,
+        "quota_forced_up_minutes": 0
+      }
+    },
+    "profile": "surprise",
+    "seed": 7
+  },
+  {
+    "pool": "cpu",
+    "train_minutes": 4320,
+    "test_minutes": 1440,
+    "jobs": 27853,
+    "test_start_minute": 4320,
+    "capacity": 10,
+    "startup_minutes": 2,
+    "hourly_budget": 210,
+    "forecast": {
+      "ridge_mae": 7.362,
+      "persistence_mae": 7.299
+    },
+    "equal_spend": {
+      "reactive": {
+        "worker_minutes": 5040,
+        "ready_minutes": 4001,
+        "queue_job_minutes": 50376,
+        "p95_backlog": 231,
+        "peak_backlog": 798,
+        "final_backlog": 0,
+        "completed": 27853,
+        "quota_forced_up_minutes": 60
+      },
+      "persistence": {
+        "worker_minutes": 5040,
+        "ready_minutes": 4038,
+        "queue_job_minutes": 32042,
+        "p95_backlog": 178,
+        "peak_backlog": 659,
+        "final_backlog": 0,
+        "completed": 27853,
+        "quota_forced_up_minutes": 65
+      },
+      "predictive": {
+        "worker_minutes": 5040,
+        "ready_minutes": 3975,
+        "queue_job_minutes": 42295,
+        "p95_backlog": 208,
+        "peak_backlog": 698,
+        "final_backlog": 0,
+        "completed": 27853,
+        "quota_forced_up_minutes": 63
+      }
+    },
+    "unconstrained": {
+      "reactive": {
+        "worker_minutes": 4123,
+        "ready_minutes": 3565,
+        "queue_job_minutes": 12972,
+        "p95_backlog": 78,
+        "peak_backlog": 281,
+        "final_backlog": 0,
+        "completed": 27853,
+        "quota_forced_up_minutes": 0
+      },
+      "persistence": {
+        "worker_minutes": 4081,
+        "ready_minutes": 3625,
+        "queue_job_minutes": 11588,
+        "p95_backlog": 69,
+        "peak_backlog": 264,
+        "final_backlog": 0,
+        "completed": 27853,
+        "quota_forced_up_minutes": 0
+      },
+      "predictive": {
+        "worker_minutes": 4147,
+        "ready_minutes": 3601,
+        "queue_job_minutes": 13361,
+        "p95_backlog": 80,
+        "peak_backlog": 262,
+        "final_backlog": 0,
+        "completed": 27853,
+        "quota_forced_up_minutes": 0
+      }
+    },
+    "profile": "surprise",
+    "seed": 23
+  },
+  {
+    "pool": "cpu",
+    "train_minutes": 4320,
+    "test_minutes": 1440,
+    "jobs": 31640,
+    "test_start_minute": 4320,
+    "capacity": 10,
+    "startup_minutes": 2,
+    "hourly_budget": 210,
+    "forecast": {
+      "ridge_mae": 8.715,
+      "persistence_mae": 8.876
+    },
+    "equal_spend": {
+      "reactive": {
+        "worker_minutes": 5040,
+        "ready_minutes": 3861,
+        "queue_job_minutes": 167444,
+        "p95_backlog": 615,
+        "peak_backlog": 1020,
+        "final_backlog": 790,
+        "completed": 30850,
+        "quota_forced_up_minutes": 37
+      },
+      "persistence": {
+        "worker_minutes": 5040,
+        "ready_minutes": 3994,
+        "queue_job_minutes": 121894,
+        "p95_backlog": 521,
+        "peak_backlog": 929,
+        "final_backlog": 445,
+        "completed": 31195,
+        "quota_forced_up_minutes": 45
+      },
+      "predictive": {
+        "worker_minutes": 5040,
+        "ready_minutes": 3974,
+        "queue_job_minutes": 113948,
+        "p95_backlog": 482,
+        "peak_backlog": 930,
+        "final_backlog": 445,
+        "completed": 31195,
+        "quota_forced_up_minutes": 45
+      }
+    },
+    "unconstrained": {
+      "reactive": {
+        "worker_minutes": 4895,
+        "ready_minutes": 3903,
+        "queue_job_minutes": 20007,
+        "p95_backlog": 107,
+        "peak_backlog": 237,
+        "final_backlog": 0,
+        "completed": 31640,
+        "quota_forced_up_minutes": 0
+      },
+      "persistence": {
+        "worker_minutes": 4632,
+        "ready_minutes": 3955,
+        "queue_job_minutes": 17610,
+        "p95_backlog": 96,
+        "peak_backlog": 237,
+        "final_backlog": 0,
+        "completed": 31640,
+        "quota_forced_up_minutes": 0
+      },
+      "predictive": {
+        "worker_minutes": 4584,
+        "ready_minutes": 3909,
+        "queue_job_minutes": 20369,
+        "p95_backlog": 106,
+        "peak_backlog": 237,
+        "final_backlog": 0,
+        "completed": 31640,
+        "quota_forced_up_minutes": 0
+      }
+    },
+    "profile": "surprise",
+    "seed": 91
+  }
+]
