@@ -1,8 +1,10 @@
 # Atlas predictive worker autoscaler
 
-Forecast the next three minutes of task arrivals and size the CPU and GPU worker pools of the [Atlas distributed scheduler](https://github.com/G1lollipop/atlas). The project includes model training, live recommendations, a Kubernetes scale actuator, and an offline experiment that measures backlog at equal worker cost.
+Can a forecast reduce backlog without buying more worker time? This project uses ridge regression to predict the next three minutes of arrivals for the [Atlas scheduler](https://github.com/G1lollipop/atlas). It includes an offline simulator, live recommendations and a Kubernetes scale actuator.
 
-On synthetic periodic CPU traffic, three held-out days (one per seed) averaged **4,092 queued job-minutes** with the learned policy, **17,332** with a last-value forecast, and **91,276** with queue-triggered scaling. Each used exactly **5,040 worker-minutes per day**, including startup. GPU results went in the other direction under its tighter budget. These are minute-level simulations.
+**Forecasting helped on periodic CPU traffic and hurt on GPU traffic.** Across three held-out days of synthetic hourly batches, the predictive policy cut queued job-minutes by **95.5% for CPU** and increased them by **55.8% for GPU** relative to queue-triggered scaling. The policies received the same worker-minutes within each pool. The GPU budget was tighter.
+
+[Forecast model](atlas_scaler/model.py) · [Scaling policy](atlas_scaler/policy.py) · [Replay code](atlas_scaler/replay.py) · [CPU results](atlas_scaler/cpu-results.json) · [GPU results](atlas_scaler/gpu-results.json)
 
 ## Reproduce the experiment
 
