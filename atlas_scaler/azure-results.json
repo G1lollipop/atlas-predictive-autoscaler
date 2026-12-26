@@ -1,0 +1,101 @@
+{
+  "trace_sha256": "bc2bfa995235a86dff055b178abc8c79332a067825f5f0316465f066f0ef6b41",
+  "pool": "cpu",
+  "train_start_minute": 0,
+  "train_minutes": 17280,
+  "test_start_minute": 17280,
+  "test_minutes": 2880,
+  "jobs": 1169181,
+  "capacity": 151,
+  "startup_minutes": 2,
+  "hourly_budget": 210,
+  "horizon": 5,
+  "moving_average_window": 15,
+  "forecast_mae": {
+    "moving_average": 124.2467408437645,
+    "nhits": 93.26916839748165
+  },
+  "packages": {
+    "numpy": "2.2.6",
+    "neuralforecast": "3.1.2",
+    "torch": "2.13.0+cu130",
+    "pandas": "2.3.3",
+    "pytorch-lightning": "2.6.6"
+  },
+  "equal_spend": {
+    "reactive": {
+      "worker_minutes": 10080,
+      "ready_minutes": 8000,
+      "queue_job_minutes": 43968933,
+      "p95_backlog": 32338,
+      "peak_backlog": 37131,
+      "final_backlog": 5792,
+      "completed": 1163389,
+      "quota_forced_up_minutes": 0
+    },
+    "moving_average": {
+      "worker_minutes": 10080,
+      "ready_minutes": 8816,
+      "queue_job_minutes": 3997322,
+      "p95_backlog": 5452,
+      "peak_backlog": 16866,
+      "final_backlog": 0,
+      "completed": 1169181,
+      "quota_forced_up_minutes": 55
+    },
+    "nhits": {
+      "worker_minutes": 10080,
+      "ready_minutes": 9008,
+      "queue_job_minutes": 7992256,
+      "p95_backlog": 8595,
+      "peak_backlog": 20907,
+      "final_backlog": 0,
+      "completed": 1169181,
+      "quota_forced_up_minutes": 5
+    },
+    "steady": {
+      "worker_minutes": 10080,
+      "ready_minutes": 9982,
+      "queue_job_minutes": 1706121,
+      "p95_backlog": 3670,
+      "peak_backlog": 14943,
+      "final_backlog": 0,
+      "completed": 1169181,
+      "quota_forced_up_minutes": 0
+    }
+  },
+  "unconstrained": {
+    "reactive": {
+      "worker_minutes": 32720,
+      "ready_minutes": 13355,
+      "queue_job_minutes": 621728,
+      "p95_backlog": 774,
+      "peak_backlog": 1580,
+      "final_backlog": 0,
+      "completed": 1169181,
+      "quota_forced_up_minutes": 0
+    },
+    "moving_average": {
+      "worker_minutes": 9622,
+      "ready_minutes": 8973,
+      "queue_job_minutes": 298611,
+      "p95_backlog": 442,
+      "peak_backlog": 1402,
+      "final_backlog": 0,
+      "completed": 1169181,
+      "quota_forced_up_minutes": 0
+    },
+    "nhits": {
+      "worker_minutes": 12599,
+      "ready_minutes": 11755,
+      "queue_job_minutes": 47048,
+      "p95_backlog": 121,
+      "peak_backlog": 869,
+      "final_backlog": 0,
+      "completed": 1169181,
+      "quota_forced_up_minutes": 0
+    }
+  },
+  "azure_release_sha256": "aff8b3ca7240a41a109e4ee598e0a96e45fcb92e7b8395ac19cb3748cd260d89",
+  "hash_app_prefix": "00"
+}

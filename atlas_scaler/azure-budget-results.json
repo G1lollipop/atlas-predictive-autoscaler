@@ -1,0 +1,1641 @@
+{
+  "archive_sha256": "aff8b3ca7240a41a109e4ee598e0a96e45fcb92e7b8395ac19cb3748cd260d89",
+  "days": {
+    "train": [
+      1,
+      10
+    ],
+    "validation": [
+      11,
+      12
+    ],
+    "test": [
+      13,
+      14
+    ]
+  },
+  "burst_credit": 6,
+  "cohorts": {
+    "01": {
+      "capacity": 550,
+      "selected": {
+        "180": "steady",
+        "210": "steady",
+        "240": "steady"
+      },
+      "validation": {
+        "jobs": 4629004,
+        "mae": {
+          "moving_average": 245.2570560964302,
+          "nhits": 191.01007268107153
+        },
+        "budgets": {
+          "180": {
+            "steady": {
+              "worker_minutes": 8640,
+              "ready_minutes": 8638,
+              "queue_job_minutes": 353362998,
+              "p95_backlog": 282492,
+              "peak_backlog": 305548,
+              "final_backlog": 172337,
+              "completed": 4456667,
+              "quota_forced_up_minutes": 0
+            },
+            "reactive": {
+              "worker_minutes": 8640,
+              "ready_minutes": 6906,
+              "queue_job_minutes": 1065045431,
+              "p95_backlog": 816881,
+              "peak_backlog": 839203,
+              "final_backlog": 839203,
+              "completed": 3789801,
+              "quota_forced_up_minutes": 0
+            },
+            "moving_average": {
+              "worker_minutes": 8640,
+              "ready_minutes": 7655,
+              "queue_job_minutes": 777676001,
+              "p95_backlog": 684979,
+              "peak_backlog": 707301,
+              "final_backlog": 707301,
+              "completed": 3921703,
+              "quota_forced_up_minutes": 0
+            },
+            "nhits": {
+              "worker_minutes": 8640,
+              "ready_minutes": 7645,
+              "queue_job_minutes": 779570854,
+              "p95_backlog": 686208,
+              "peak_backlog": 708530,
+              "final_backlog": 708530,
+              "completed": 3920474,
+              "quota_forced_up_minutes": 0
+            },
+            "paced_ma": {
+              "worker_minutes": 8640,
+              "ready_minutes": 8405,
+              "queue_job_minutes": 449281245,
+              "p95_backlog": 364139,
+              "peak_backlog": 382184,
+              "final_backlog": 291873,
+              "completed": 4337131,
+              "quota_forced_up_minutes": 0
+            },
+            "paced_nhits": {
+              "worker_minutes": 8640,
+              "ready_minutes": 8400,
+              "queue_job_minutes": 450177655,
+              "p95_backlog": 364689,
+              "peak_backlog": 382734,
+              "final_backlog": 292423,
+              "completed": 4336581,
+              "quota_forced_up_minutes": 0
+            }
+          },
+          "210": {
+            "steady": {
+              "worker_minutes": 10080,
+              "ready_minutes": 9982,
+              "queue_job_minutes": 102222454,
+              "p95_backlog": 199328,
+              "peak_backlog": 232930,
+              "final_backlog": 0,
+              "completed": 4629004,
+              "quota_forced_up_minutes": 0
+            },
+            "reactive": {
+              "worker_minutes": 10080,
+              "ready_minutes": 8028,
+              "queue_job_minutes": 450089911,
+              "p95_backlog": 351908,
+              "peak_backlog": 379033,
+              "final_backlog": 282739,
+              "completed": 4346265,
+              "quota_forced_up_minutes": 0
+            },
+            "moving_average": {
+              "worker_minutes": 10080,
+              "ready_minutes": 8519,
+              "queue_job_minutes": 395504599,
+              "p95_backlog": 325106,
+              "peak_backlog": 352231,
+              "final_backlog": 255937,
+              "completed": 4373067,
+              "quota_forced_up_minutes": 40
+            },
+            "nhits": {
+              "worker_minutes": 10080,
+              "ready_minutes": 8497,
+              "queue_job_minutes": 400761135,
+              "p95_backlog": 328406,
+              "peak_backlog": 355531,
+              "final_backlog": 259237,
+              "completed": 4369767,
+              "quota_forced_up_minutes": 41
+            },
+            "paced_ma": {
+              "worker_minutes": 10080,
+              "ready_minutes": 8502,
+              "queue_job_minutes": 420236052,
+              "p95_backlog": 339753,
+              "peak_backlog": 359998,
+              "final_backlog": 258687,
+              "completed": 4370317,
+              "quota_forced_up_minutes": 40
+            },
+            "paced_nhits": {
+              "worker_minutes": 10080,
+              "ready_minutes": 8492,
+              "queue_job_minutes": 422000494,
+              "p95_backlog": 340853,
+              "peak_backlog": 361098,
+              "final_backlog": 259787,
+              "completed": 4369217,
+              "quota_forced_up_minutes": 41
+            }
+          },
+          "240": {
+            "steady": {
+              "worker_minutes": 11520,
+              "ready_minutes": 11516,
+              "queue_job_minutes": 50863283,
+              "p95_backlog": 153717,
+              "peak_backlog": 211673,
+              "final_backlog": 0,
+              "completed": 4629004,
+              "quota_forced_up_minutes": 0
+            },
+            "reactive": {
+              "worker_minutes": 11520,
+              "ready_minutes": 8797,
+              "queue_job_minutes": 143498727,
+              "p95_backlog": 209865,
+              "peak_backlog": 259732,
+              "final_backlog": 17543,
+              "completed": 4611461,
+              "quota_forced_up_minutes": 0
+            },
+            "moving_average": {
+              "worker_minutes": 11520,
+              "ready_minutes": 9879,
+              "queue_job_minutes": 91437312,
+              "p95_backlog": 183063,
+              "peak_backlog": 232930,
+              "final_backlog": 0,
+              "completed": 4629004,
+              "quota_forced_up_minutes": 110
+            },
+            "nhits": {
+              "worker_minutes": 11520,
+              "ready_minutes": 9861,
+              "queue_job_minutes": 93985583,
+              "p95_backlog": 186363,
+              "peak_backlog": 236230,
+              "final_backlog": 0,
+              "completed": 4629004,
+              "quota_forced_up_minutes": 109
+            },
+            "paced_ma": {
+              "worker_minutes": 11520,
+              "ready_minutes": 10162,
+              "queue_job_minutes": 61250474,
+              "p95_backlog": 168903,
+              "peak_backlog": 218384,
+              "final_backlog": 0,
+              "completed": 4629004,
+              "quota_forced_up_minutes": 136
+            },
+            "paced_nhits": {
+              "worker_minutes": 11520,
+              "ready_minutes": 10154,
+              "queue_job_minutes": 60708364,
+              "p95_backlog": 167803,
+              "peak_backlog": 217284,
+              "final_backlog": 0,
+              "completed": 4629004,
+              "quota_forced_up_minutes": 136
+            }
+          }
+        }
+      },
+      "test": {
+        "jobs": 4772858,
+        "mae": {
+          "moving_average": 209.4216504404265,
+          "nhits": 169.60029513341826
+        },
+        "budgets": {
+          "180": {
+            "steady": {
+              "worker_minutes": 8640,
+              "ready_minutes": 8638,
+              "queue_job_minutes": 152079445,
+              "p95_backlog": 540502,
+              "peak_backlog": 573089,
+              "final_backlog": 558233,
+              "completed": 4214625,
+              "quota_forced_up_minutes": 0
+            },
+            "reactive": {
+              "worker_minutes": 8640,
+              "ready_minutes": 6906,
+              "queue_job_minutes": 654609007,
+              "p95_backlog": 913098,
+              "peak_backlog": 983079,
+              "final_backlog": 983079,
+              "completed": 3789779,
+              "quota_forced_up_minutes": 0
+            },
+            "moving_average": {
+              "worker_minutes": 8640,
+              "ready_minutes": 8411,
+              "queue_job_minutes": 173409545,
+              "p95_backlog": 613102,
+              "peak_backlog": 683083,
+              "final_backlog": 683083,
+              "completed": 4089775,
+              "quota_forced_up_minutes": 0
+            },
+            "nhits": {
+              "worker_minutes": 8640,
+              "ready_minutes": 8407,
+              "queue_job_minutes": 174261495,
+              "p95_backlog": 615302,
+              "peak_backlog": 685283,
+              "final_backlog": 685283,
+              "completed": 4087575,
+              "quota_forced_up_minutes": 0
+            },
+            "paced_ma": {
+              "worker_minutes": 8640,
+              "ready_minutes": 8585,
+              "queue_job_minutes": 157480995,
+              "p95_backlog": 557552,
+              "peak_backlog": 594539,
+              "final_backlog": 587383,
+              "completed": 4185475,
+              "quota_forced_up_minutes": 0
+            },
+            "paced_nhits": {
+              "worker_minutes": 8640,
+              "ready_minutes": 8585,
+              "queue_job_minutes": 157480445,
+              "p95_backlog": 557552,
+              "peak_backlog": 594539,
+              "final_backlog": 587383,
+              "completed": 4185475,
+              "quota_forced_up_minutes": 0
+            }
+          },
+          "210": {
+            "steady": {
+              "worker_minutes": 10080,
+              "ready_minutes": 9982,
+              "queue_job_minutes": 131046023,
+              "p95_backlog": 458996,
+              "peak_backlog": 499231,
+              "final_backlog": 458133,
+              "completed": 4314725,
+              "quota_forced_up_minutes": 0
+            },
+            "reactive": {
+              "worker_minutes": 10080,
+              "ready_minutes": 7900,
+              "queue_job_minutes": 185203159,
+              "p95_backlog": 569151,
+              "peak_backlog": 612971,
+              "final_backlog": 606132,
+              "completed": 4166726,
+              "quota_forced_up_minutes": 0
+            },
+            "moving_average": {
+              "worker_minutes": 10080,
+              "ready_minutes": 8608,
+              "queue_job_minutes": 149304145,
+              "p95_backlog": 537752,
+              "peak_backlog": 581572,
+              "final_backlog": 574733,
+              "completed": 4198125,
+              "quota_forced_up_minutes": 82
+            },
+            "nhits": {
+              "worker_minutes": 10080,
+              "ready_minutes": 8603,
+              "queue_job_minutes": 150356295,
+              "p95_backlog": 540502,
+              "peak_backlog": 584322,
+              "final_backlog": 577483,
+              "completed": 4195375,
+              "quota_forced_up_minutes": 82
+            },
+            "paced_ma": {
+              "worker_minutes": 10080,
+              "ready_minutes": 8607,
+              "queue_job_minutes": 154301995,
+              "p95_backlog": 548752,
+              "peak_backlog": 584639,
+              "final_backlog": 575283,
+              "completed": 4197575,
+              "quota_forced_up_minutes": 82
+            },
+            "paced_nhits": {
+              "worker_minutes": 10080,
+              "ready_minutes": 8605,
+              "queue_job_minutes": 154734295,
+              "p95_backlog": 549852,
+              "peak_backlog": 585739,
+              "final_backlog": 576383,
+              "completed": 4196475,
+              "quota_forced_up_minutes": 82
+            }
+          },
+          "240": {
+            "steady": {
+              "worker_minutes": 11520,
+              "ready_minutes": 11516,
+              "queue_job_minutes": 107082816,
+              "p95_backlog": 352683,
+              "peak_backlog": 412235,
+              "final_backlog": 336033,
+              "completed": 4436825,
+              "quota_forced_up_minutes": 0
+            },
+            "reactive": {
+              "worker_minutes": 11520,
+              "ready_minutes": 8271,
+              "queue_job_minutes": 161643525,
+              "p95_backlog": 486219,
+              "peak_backlog": 543587,
+              "final_backlog": 505789,
+              "completed": 4267069,
+              "quota_forced_up_minutes": 0
+            },
+            "moving_average": {
+              "worker_minutes": 11520,
+              "ready_minutes": 9875,
+              "queue_job_minutes": 124533245,
+              "p95_backlog": 444613,
+              "peak_backlog": 501981,
+              "final_backlog": 464183,
+              "completed": 4308675,
+              "quota_forced_up_minutes": 164
+            },
+            "nhits": {
+              "worker_minutes": 11520,
+              "ready_minutes": 9867,
+              "queue_job_minutes": 126218445,
+              "p95_backlog": 449013,
+              "peak_backlog": 506381,
+              "final_backlog": 468583,
+              "completed": 4304275,
+              "quota_forced_up_minutes": 164
+            },
+            "paced_ma": {
+              "worker_minutes": 11520,
+              "ready_minutes": 10053,
+              "queue_job_minutes": 111669845,
+              "p95_backlog": 373316,
+              "peak_backlog": 432681,
+              "final_backlog": 366283,
+              "completed": 4406575,
+              "quota_forced_up_minutes": 164
+            },
+            "paced_nhits": {
+              "worker_minutes": 11520,
+              "ready_minutes": 10049,
+              "queue_job_minutes": 112527295,
+              "p95_backlog": 375516,
+              "peak_backlog": 434881,
+              "final_backlog": 368483,
+              "completed": 4404375,
+              "quota_forced_up_minutes": 164
+            }
+          }
+        }
+      }
+    },
+    "02": {
+      "capacity": 289,
+      "selected": {
+        "180": "steady",
+        "210": "steady",
+        "240": "steady"
+      },
+      "validation": {
+        "jobs": 2742681,
+        "mae": {
+          "moving_average": 73.62878535002318,
+          "nhits": 63.733778536269995
+        },
+        "budgets": {
+          "180": {
+            "steady": {
+              "worker_minutes": 8640,
+              "ready_minutes": 8638,
+              "queue_job_minutes": 516072701,
+              "p95_backlog": 494914,
+              "peak_backlog": 501291,
+              "final_backlog": 471283,
+              "completed": 2271398,
+              "quota_forced_up_minutes": 0
+            },
+            "reactive": {
+              "worker_minutes": 8640,
+              "ready_minutes": 6831,
+              "queue_job_minutes": 1024969920,
+              "p95_backlog": 890408,
+              "peak_backlog": 897821,
+              "final_backlog": 891889,
+              "completed": 1850792,
+              "quota_forced_up_minutes": 17
+            },
+            "moving_average": {
+              "worker_minutes": 8640,
+              "ready_minutes": 6997,
+              "queue_job_minutes": 975906912,
+              "p95_backlog": 869819,
+              "peak_backlog": 877232,
+              "final_backlog": 871300,
+              "completed": 1871381,
+              "quota_forced_up_minutes": 26
+            },
+            "nhits": {
+              "worker_minutes": 8640,
+              "ready_minutes": 6980,
+              "queue_job_minutes": 984973610,
+              "p95_backlog": 873673,
+              "peak_backlog": 881086,
+              "final_backlog": 875154,
+              "completed": 1867527,
+              "quota_forced_up_minutes": 25
+            },
+            "paced_ma": {
+              "worker_minutes": 8640,
+              "ready_minutes": 8071,
+              "queue_job_minutes": 618858620,
+              "p95_backlog": 575790,
+              "peak_backlog": 582012,
+              "final_backlog": 558362,
+              "completed": 2184319,
+              "quota_forced_up_minutes": 26
+            },
+            "paced_nhits": {
+              "worker_minutes": 8640,
+              "ready_minutes": 8059,
+              "queue_job_minutes": 620497013,
+              "p95_backlog": 576479,
+              "peak_backlog": 582701,
+              "final_backlog": 559051,
+              "completed": 2183630,
+              "quota_forced_up_minutes": 25
+            }
+          },
+          "210": {
+            "steady": {
+              "worker_minutes": 10080,
+              "ready_minutes": 9982,
+              "queue_job_minutes": 364280102,
+              "p95_backlog": 397034,
+              "peak_backlog": 407296,
+              "final_backlog": 349656,
+              "completed": 2393025,
+              "quota_forced_up_minutes": 0
+            },
+            "reactive": {
+              "worker_minutes": 10080,
+              "ready_minutes": 8174,
+              "queue_job_minutes": 612266606,
+              "p95_backlog": 561860,
+              "peak_backlog": 575445,
+              "final_backlog": 550353,
+              "completed": 2192328,
+              "quota_forced_up_minutes": 23
+            },
+            "moving_average": {
+              "worker_minutes": 10080,
+              "ready_minutes": 8414,
+              "queue_job_minutes": 557428902,
+              "p95_backlog": 538679,
+              "peak_backlog": 552264,
+              "final_backlog": 527172,
+              "completed": 2215509,
+              "quota_forced_up_minutes": 36
+            },
+            "nhits": {
+              "worker_minutes": 10080,
+              "ready_minutes": 8403,
+              "queue_job_minutes": 564314548,
+              "p95_backlog": 541645,
+              "peak_backlog": 555230,
+              "final_backlog": 530138,
+              "completed": 2212543,
+              "quota_forced_up_minutes": 36
+            },
+            "paced_ma": {
+              "worker_minutes": 10080,
+              "ready_minutes": 8389,
+              "queue_job_minutes": 582191869,
+              "p95_backlog": 550339,
+              "peak_backlog": 556598,
+              "final_backlog": 531214,
+              "completed": 2211467,
+              "quota_forced_up_minutes": 36
+            },
+            "paced_nhits": {
+              "worker_minutes": 10080,
+              "ready_minutes": 8368,
+              "queue_job_minutes": 590005436,
+              "p95_backlog": 553662,
+              "peak_backlog": 559921,
+              "final_backlog": 534537,
+              "completed": 2208144,
+              "quota_forced_up_minutes": 36
+            }
+          },
+          "240": {
+            "steady": {
+              "worker_minutes": 11520,
+              "ready_minutes": 11516,
+              "queue_job_minutes": 229471506,
+              "p95_backlog": 292971,
+              "peak_backlog": 302758,
+              "final_backlog": 207445,
+              "completed": 2535236,
+              "quota_forced_up_minutes": 0
+            },
+            "reactive": {
+              "worker_minutes": 11520,
+              "ready_minutes": 9328,
+              "queue_job_minutes": 399025626,
+              "p95_backlog": 417465,
+              "peak_backlog": 437105,
+              "final_backlog": 383511,
+              "completed": 2359170,
+              "quota_forced_up_minutes": 47
+            },
+            "moving_average": {
+              "worker_minutes": 11520,
+              "ready_minutes": 9883,
+              "queue_job_minutes": 345263507,
+              "p95_backlog": 388791,
+              "peak_backlog": 408431,
+              "final_backlog": 354837,
+              "completed": 2387844,
+              "quota_forced_up_minutes": 88
+            },
+            "nhits": {
+              "worker_minutes": 11520,
+              "ready_minutes": 9881,
+              "queue_job_minutes": 351488932,
+              "p95_backlog": 393674,
+              "peak_backlog": 413314,
+              "final_backlog": 359720,
+              "completed": 2382961,
+              "quota_forced_up_minutes": 86
+            },
+            "paced_ma": {
+              "worker_minutes": 11520,
+              "ready_minutes": 10587,
+              "queue_job_minutes": 263980000,
+              "p95_backlog": 321836,
+              "peak_backlog": 332711,
+              "final_backlog": 249061,
+              "completed": 2493620,
+              "quota_forced_up_minutes": 109
+            },
+            "paced_nhits": {
+              "worker_minutes": 11520,
+              "ready_minutes": 10590,
+              "queue_job_minutes": 264476001,
+              "p95_backlog": 322414,
+              "peak_backlog": 333289,
+              "final_backlog": 249639,
+              "completed": 2493042,
+              "quota_forced_up_minutes": 108
+            }
+          }
+        }
+      },
+      "test": {
+        "jobs": 2259900,
+        "mae": {
+          "moving_average": 56.35659248956885,
+          "nhits": 49.07930693327966
+        },
+        "budgets": {
+          "180": {
+            "steady": {
+              "worker_minutes": 8640,
+              "ready_minutes": 8638,
+              "queue_job_minutes": 364728197,
+              "p95_backlog": 350361,
+              "peak_backlog": 359972,
+              "final_backlog": 0,
+              "completed": 2259900,
+              "quota_forced_up_minutes": 0
+            },
+            "reactive": {
+              "worker_minutes": 8640,
+              "ready_minutes": 6799,
+              "queue_job_minutes": 817589178,
+              "p95_backlog": 478976,
+              "peak_backlog": 487168,
+              "final_backlog": 344183,
+              "completed": 1915717,
+              "quota_forced_up_minutes": 11
+            },
+            "moving_average": {
+              "worker_minutes": 8640,
+              "ready_minutes": 6989,
+              "queue_job_minutes": 774924188,
+              "p95_backlog": 461267,
+              "peak_backlog": 469459,
+              "final_backlog": 326474,
+              "completed": 1933426,
+              "quota_forced_up_minutes": 24
+            },
+            "nhits": {
+              "worker_minutes": 8640,
+              "ready_minutes": 6978,
+              "queue_job_minutes": 778765727,
+              "p95_backlog": 462881,
+              "peak_backlog": 471073,
+              "final_backlog": 328088,
+              "completed": 1931812,
+              "quota_forced_up_minutes": 23
+            },
+            "paced_ma": {
+              "worker_minutes": 8640,
+              "ready_minutes": 8070,
+              "queue_job_minutes": 416206989,
+              "p95_backlog": 375025,
+              "peak_backlog": 386112,
+              "final_backlog": 17882,
+              "completed": 2242018,
+              "quota_forced_up_minutes": 25
+            },
+            "paced_nhits": {
+              "worker_minutes": 8640,
+              "ready_minutes": 8063,
+              "queue_job_minutes": 419478786,
+              "p95_backlog": 376331,
+              "peak_backlog": 387418,
+              "final_backlog": 19449,
+              "completed": 2240451,
+              "quota_forced_up_minutes": 24
+            }
+          },
+          "210": {
+            "steady": {
+              "worker_minutes": 10080,
+              "ready_minutes": 9982,
+              "queue_job_minutes": 222665265,
+              "p95_backlog": 266262,
+              "peak_backlog": 276172,
+              "final_backlog": 0,
+              "completed": 2259900,
+              "quota_forced_up_minutes": 0
+            },
+            "reactive": {
+              "worker_minutes": 10080,
+              "ready_minutes": 8101,
+              "queue_job_minutes": 418031092,
+              "p95_backlog": 373449,
+              "peak_backlog": 392733,
+              "final_backlog": 22687,
+              "completed": 2237213,
+              "quota_forced_up_minutes": 18
+            },
+            "moving_average": {
+              "worker_minutes": 10080,
+              "ready_minutes": 8448,
+              "queue_job_minutes": 365092810,
+              "p95_backlog": 350028,
+              "peak_backlog": 369312,
+              "final_backlog": 0,
+              "completed": 2259900,
+              "quota_forced_up_minutes": 41
+            },
+            "nhits": {
+              "worker_minutes": 10080,
+              "ready_minutes": 8451,
+              "queue_job_minutes": 372359983,
+              "p95_backlog": 353207,
+              "peak_backlog": 372491,
+              "final_backlog": 2798,
+              "completed": 2257102,
+              "quota_forced_up_minutes": 39
+            },
+            "paced_ma": {
+              "worker_minutes": 10080,
+              "ready_minutes": 8387,
+              "queue_job_minutes": 393892676,
+              "p95_backlog": 366243,
+              "peak_backlog": 377027,
+              "final_backlog": 3645,
+              "completed": 2256255,
+              "quota_forced_up_minutes": 41
+            },
+            "paced_nhits": {
+              "worker_minutes": 10080,
+              "ready_minutes": 8401,
+              "queue_job_minutes": 394365546,
+              "p95_backlog": 366243,
+              "peak_backlog": 377027,
+              "final_backlog": 4223,
+              "completed": 2255677,
+              "quota_forced_up_minutes": 39
+            }
+          },
+          "240": {
+            "steady": {
+              "worker_minutes": 11520,
+              "ready_minutes": 11516,
+              "queue_job_minutes": 118021452,
+              "p95_backlog": 178671,
+              "peak_backlog": 186963,
+              "final_backlog": 0,
+              "completed": 2259900,
+              "quota_forced_up_minutes": 0
+            },
+            "reactive": {
+              "worker_minutes": 11520,
+              "ready_minutes": 9392,
+              "queue_job_minutes": 259529265,
+              "p95_backlog": 287941,
+              "peak_backlog": 307930,
+              "final_backlog": 0,
+              "completed": 2259900,
+              "quota_forced_up_minutes": 76
+            },
+            "moving_average": {
+              "worker_minutes": 11520,
+              "ready_minutes": 9879,
+              "queue_job_minutes": 204027762,
+              "p95_backlog": 255063,
+              "peak_backlog": 275052,
+              "final_backlog": 0,
+              "completed": 2259900,
+              "quota_forced_up_minutes": 115
+            },
+            "nhits": {
+              "worker_minutes": 11520,
+              "ready_minutes": 9853,
+              "queue_job_minutes": 211183084,
+              "p95_backlog": 260195,
+              "peak_backlog": 280184,
+              "final_backlog": 0,
+              "completed": 2259900,
+              "quota_forced_up_minutes": 114
+            },
+            "paced_ma": {
+              "worker_minutes": 11520,
+              "ready_minutes": 10425,
+              "queue_job_minutes": 144002331,
+              "p95_backlog": 203596,
+              "peak_backlog": 212521,
+              "final_backlog": 0,
+              "completed": 2259900,
+              "quota_forced_up_minutes": 146
+            },
+            "paced_nhits": {
+              "worker_minutes": 11520,
+              "ready_minutes": 10414,
+              "queue_job_minutes": 144709412,
+              "p95_backlog": 204048,
+              "peak_backlog": 212973,
+              "final_backlog": 0,
+              "completed": 2259900,
+              "quota_forced_up_minutes": 146
+            }
+          }
+        }
+      }
+    },
+    "03": {
+      "capacity": 58,
+      "selected": {
+        "180": "steady",
+        "210": "steady",
+        "240": "steady"
+      },
+      "validation": {
+        "jobs": 641300,
+        "mae": {
+          "moving_average": 19.293319425127493,
+          "nhits": 14.864365596001933
+        },
+        "budgets": {
+          "180": {
+            "steady": {
+              "worker_minutes": 8640,
+              "ready_minutes": 8638,
+              "queue_job_minutes": 196830961,
+              "p95_backlog": 131031,
+              "peak_backlog": 140296,
+              "final_backlog": 140296,
+              "completed": 501004,
+              "quota_forced_up_minutes": 0
+            },
+            "reactive": {
+              "worker_minutes": 8640,
+              "ready_minutes": 6900,
+              "queue_job_minutes": 341878010,
+              "p95_backlog": 226612,
+              "peak_backlog": 241387,
+              "final_backlog": 241387,
+              "completed": 399913,
+              "quota_forced_up_minutes": 0
+            },
+            "moving_average": {
+              "worker_minutes": 8640,
+              "ready_minutes": 6941,
+              "queue_job_minutes": 335236128,
+              "p95_backlog": 224292,
+              "peak_backlog": 239067,
+              "final_backlog": 239067,
+              "completed": 402233,
+              "quota_forced_up_minutes": 0
+            },
+            "nhits": {
+              "worker_minutes": 8640,
+              "ready_minutes": 6939,
+              "queue_job_minutes": 335730337,
+              "p95_backlog": 224466,
+              "peak_backlog": 239241,
+              "final_backlog": 239241,
+              "completed": 402059,
+              "quota_forced_up_minutes": 0
+            },
+            "paced_ma": {
+              "worker_minutes": 8640,
+              "ready_minutes": 8258,
+              "queue_job_minutes": 227956429,
+              "p95_backlog": 151795,
+              "peak_backlog": 162336,
+              "final_backlog": 162336,
+              "completed": 478964,
+              "quota_forced_up_minutes": 0
+            },
+            "paced_nhits": {
+              "worker_minutes": 8640,
+              "ready_minutes": 8258,
+              "queue_job_minutes": 227956429,
+              "p95_backlog": 151795,
+              "peak_backlog": 162336,
+              "final_backlog": 162336,
+              "completed": 478964,
+              "quota_forced_up_minutes": 0
+            }
+          },
+          "210": {
+            "steady": {
+              "worker_minutes": 10080,
+              "ready_minutes": 9982,
+              "queue_job_minutes": 84271820,
+              "p95_backlog": 56614,
+              "peak_backlog": 62631,
+              "final_backlog": 62631,
+              "completed": 578669,
+              "quota_forced_up_minutes": 0
+            },
+            "reactive": {
+              "worker_minutes": 10080,
+              "ready_minutes": 8320,
+              "queue_job_minutes": 223357700,
+              "p95_backlog": 147946,
+              "peak_backlog": 159241,
+              "final_backlog": 159241,
+              "completed": 482059,
+              "quota_forced_up_minutes": 0
+            },
+            "moving_average": {
+              "worker_minutes": 10080,
+              "ready_minutes": 8388,
+              "queue_job_minutes": 211682440,
+              "p95_backlog": 143846,
+              "peak_backlog": 155141,
+              "final_backlog": 155141,
+              "completed": 486159,
+              "quota_forced_up_minutes": 0
+            },
+            "nhits": {
+              "worker_minutes": 10080,
+              "ready_minutes": 8386,
+              "queue_job_minutes": 212170791,
+              "p95_backlog": 144020,
+              "peak_backlog": 155315,
+              "final_backlog": 155315,
+              "completed": 485985,
+              "quota_forced_up_minutes": 0
+            },
+            "paced_ma": {
+              "worker_minutes": 10080,
+              "ready_minutes": 8357,
+              "queue_job_minutes": 219574559,
+              "p95_backlog": 146401,
+              "peak_backlog": 156594,
+              "final_backlog": 156594,
+              "completed": 484706,
+              "quota_forced_up_minutes": 0
+            },
+            "paced_nhits": {
+              "worker_minutes": 10080,
+              "ready_minutes": 8357,
+              "queue_job_minutes": 219574501,
+              "p95_backlog": 146401,
+              "peak_backlog": 156594,
+              "final_backlog": 156594,
+              "completed": 484706,
+              "quota_forced_up_minutes": 0
+            }
+          },
+          "240": {
+            "steady": {
+              "worker_minutes": 11520,
+              "ready_minutes": 11516,
+              "queue_job_minutes": 4773135,
+              "p95_backlog": 5832,
+              "peak_backlog": 7023,
+              "final_backlog": 4018,
+              "completed": 637282,
+              "quota_forced_up_minutes": 0
+            },
+            "reactive": {
+              "worker_minutes": 11520,
+              "ready_minutes": 9730,
+              "queue_job_minutes": 106036112,
+              "p95_backlog": 69646,
+              "peak_backlog": 77461,
+              "final_backlog": 77461,
+              "completed": 563839,
+              "quota_forced_up_minutes": 0
+            },
+            "moving_average": {
+              "worker_minutes": 11520,
+              "ready_minutes": 9911,
+              "queue_job_minutes": 85617893,
+              "p95_backlog": 62188,
+              "peak_backlog": 70003,
+              "final_backlog": 70003,
+              "completed": 571297,
+              "quota_forced_up_minutes": 0
+            },
+            "nhits": {
+              "worker_minutes": 11520,
+              "ready_minutes": 9914,
+              "queue_job_minutes": 85790109,
+              "p95_backlog": 62265,
+              "peak_backlog": 70080,
+              "final_backlog": 70080,
+              "completed": 571220,
+              "quota_forced_up_minutes": 0
+            },
+            "paced_ma": {
+              "worker_minutes": 11520,
+              "ready_minutes": 11073,
+              "queue_job_minutes": 11254926,
+              "p95_backlog": 7675,
+              "peak_backlog": 10886,
+              "final_backlog": 9191,
+              "completed": 632109,
+              "quota_forced_up_minutes": 0
+            },
+            "paced_nhits": {
+              "worker_minutes": 11520,
+              "ready_minutes": 11069,
+              "queue_job_minutes": 11314379,
+              "p95_backlog": 7675,
+              "peak_backlog": 10944,
+              "final_backlog": 9249,
+              "completed": 632051,
+              "quota_forced_up_minutes": 0
+            }
+          }
+        }
+      },
+      "test": {
+        "jobs": 651941,
+        "mae": {
+          "moving_average": 24.1496662030598,
+          "nhits": 20.13503180598019
+        },
+        "budgets": {
+          "180": {
+            "steady": {
+              "worker_minutes": 8640,
+              "ready_minutes": 8638,
+              "queue_job_minutes": 204575116,
+              "p95_backlog": 144263,
+              "peak_backlog": 150937,
+              "final_backlog": 150937,
+              "completed": 501004,
+              "quota_forced_up_minutes": 0
+            },
+            "reactive": {
+              "worker_minutes": 8640,
+              "ready_minutes": 6901,
+              "queue_job_minutes": 349593395,
+              "p95_backlog": 239834,
+              "peak_backlog": 252018,
+              "final_backlog": 252018,
+              "completed": 399923,
+              "quota_forced_up_minutes": 0
+            },
+            "moving_average": {
+              "worker_minutes": 8640,
+              "ready_minutes": 6940,
+              "queue_job_minutes": 343064979,
+              "p95_backlog": 237555,
+              "peak_backlog": 249739,
+              "final_backlog": 249739,
+              "completed": 402202,
+              "quota_forced_up_minutes": 0
+            },
+            "nhits": {
+              "worker_minutes": 8640,
+              "ready_minutes": 6940,
+              "queue_job_minutes": 343138932,
+              "p95_backlog": 237581,
+              "peak_backlog": 249765,
+              "final_backlog": 249765,
+              "completed": 402176,
+              "quota_forced_up_minutes": 0
+            },
+            "paced_ma": {
+              "worker_minutes": 8640,
+              "ready_minutes": 8258,
+              "queue_job_minutes": 235700584,
+              "p95_backlog": 165027,
+              "peak_backlog": 172977,
+              "final_backlog": 172977,
+              "completed": 478964,
+              "quota_forced_up_minutes": 0
+            },
+            "paced_nhits": {
+              "worker_minutes": 8640,
+              "ready_minutes": 8258,
+              "queue_job_minutes": 235700584,
+              "p95_backlog": 165027,
+              "peak_backlog": 172977,
+              "final_backlog": 172977,
+              "completed": 478964,
+              "quota_forced_up_minutes": 0
+            }
+          },
+          "210": {
+            "steady": {
+              "worker_minutes": 10080,
+              "ready_minutes": 9982,
+              "queue_job_minutes": 92000058,
+              "p95_backlog": 69841,
+              "peak_backlog": 73267,
+              "final_backlog": 73267,
+              "completed": 578674,
+              "quota_forced_up_minutes": 0
+            },
+            "reactive": {
+              "worker_minutes": 10080,
+              "ready_minutes": 8321,
+              "queue_job_minutes": 231104688,
+              "p95_backlog": 161072,
+              "peak_backlog": 169883,
+              "final_backlog": 169883,
+              "completed": 482058,
+              "quota_forced_up_minutes": 0
+            },
+            "moving_average": {
+              "worker_minutes": 10080,
+              "ready_minutes": 8384,
+              "queue_job_minutes": 220230663,
+              "p95_backlog": 157256,
+              "peak_backlog": 166067,
+              "final_backlog": 166067,
+              "completed": 485874,
+              "quota_forced_up_minutes": 0
+            },
+            "nhits": {
+              "worker_minutes": 10080,
+              "ready_minutes": 8382,
+              "queue_job_minutes": 220720802,
+              "p95_backlog": 157430,
+              "peak_backlog": 166241,
+              "final_backlog": 166241,
+              "completed": 485700,
+              "quota_forced_up_minutes": 0
+            },
+            "paced_ma": {
+              "worker_minutes": 10080,
+              "ready_minutes": 8357,
+              "queue_job_minutes": 227318714,
+              "p95_backlog": 159633,
+              "peak_backlog": 167235,
+              "final_backlog": 167235,
+              "completed": 484706,
+              "quota_forced_up_minutes": 0
+            },
+            "paced_nhits": {
+              "worker_minutes": 10080,
+              "ready_minutes": 8357,
+              "queue_job_minutes": 227318656,
+              "p95_backlog": 159633,
+              "peak_backlog": 167235,
+              "final_backlog": 167235,
+              "completed": 484706,
+              "quota_forced_up_minutes": 0
+            }
+          },
+          "240": {
+            "steady": {
+              "worker_minutes": 11520,
+              "ready_minutes": 11516,
+              "queue_job_minutes": 4446183,
+              "p95_backlog": 5757,
+              "peak_backlog": 7182,
+              "final_backlog": 5562,
+              "completed": 646379,
+              "quota_forced_up_minutes": 0
+            },
+            "reactive": {
+              "worker_minutes": 11520,
+              "ready_minutes": 9731,
+              "queue_job_minutes": 113783100,
+              "p95_backlog": 81504,
+              "peak_backlog": 88103,
+              "final_backlog": 88103,
+              "completed": 563838,
+              "quota_forced_up_minutes": 0
+            },
+            "moving_average": {
+              "worker_minutes": 11520,
+              "ready_minutes": 9876,
+              "queue_job_minutes": 93249421,
+              "p95_backlog": 74084,
+              "peak_backlog": 80683,
+              "final_backlog": 80683,
+              "completed": 571258,
+              "quota_forced_up_minutes": 0
+            },
+            "nhits": {
+              "worker_minutes": 11520,
+              "ready_minutes": 9849,
+              "queue_job_minutes": 97293670,
+              "p95_backlog": 75635,
+              "peak_backlog": 82234,
+              "final_backlog": 82234,
+              "completed": 569707,
+              "quota_forced_up_minutes": 0
+            },
+            "paced_ma": {
+              "worker_minutes": 11520,
+              "ready_minutes": 11060,
+              "queue_job_minutes": 14910592,
+              "p95_backlog": 15777,
+              "peak_backlog": 16548,
+              "final_backlog": 16053,
+              "completed": 635888,
+              "quota_forced_up_minutes": 0
+            },
+            "paced_nhits": {
+              "worker_minutes": 11520,
+              "ready_minutes": 11057,
+              "queue_job_minutes": 14914197,
+              "p95_backlog": 15777,
+              "peak_backlog": 16548,
+              "final_backlog": 16053,
+              "completed": 635888,
+              "quota_forced_up_minutes": 0
+            }
+          }
+        }
+      }
+    },
+    "04": {
+      "capacity": 317,
+      "selected": {
+        "180": "steady",
+        "210": "steady",
+        "240": "steady"
+      },
+      "validation": {
+        "jobs": 3017941,
+        "mae": {
+          "moving_average": 99.26490959666202,
+          "nhits": 97.74279266166421
+        },
+        "budgets": {
+          "180": {
+            "steady": {
+              "worker_minutes": 8640,
+              "ready_minutes": 8638,
+              "queue_job_minutes": 625889785,
+              "p95_backlog": 416279,
+              "peak_backlog": 422555,
+              "final_backlog": 422555,
+              "completed": 2595386,
+              "quota_forced_up_minutes": 0
+            },
+            "reactive": {
+              "worker_minutes": 8640,
+              "ready_minutes": 6900,
+              "queue_job_minutes": 1103191602,
+              "p95_backlog": 784959,
+              "peak_backlog": 839557,
+              "final_backlog": 839557,
+              "completed": 2178384,
+              "quota_forced_up_minutes": 0
+            },
+            "moving_average": {
+              "worker_minutes": 8640,
+              "ready_minutes": 6993,
+              "queue_job_minutes": 1063929968,
+              "p95_backlog": 769453,
+              "peak_backlog": 824051,
+              "final_backlog": 824051,
+              "completed": 2193890,
+              "quota_forced_up_minutes": 4
+            },
+            "nhits": {
+              "worker_minutes": 8640,
+              "ready_minutes": 7001,
+              "queue_job_minutes": 1065821307,
+              "p95_backlog": 770348,
+              "peak_backlog": 824946,
+              "final_backlog": 824946,
+              "completed": 2192995,
+              "quota_forced_up_minutes": 3
+            },
+            "paced_ma": {
+              "worker_minutes": 8640,
+              "ready_minutes": 8160,
+              "queue_job_minutes": 725458849,
+              "p95_backlog": 481635,
+              "peak_backlog": 513092,
+              "final_backlog": 513092,
+              "completed": 2504849,
+              "quota_forced_up_minutes": 14
+            },
+            "paced_nhits": {
+              "worker_minutes": 8640,
+              "ready_minutes": 8168,
+              "queue_job_minutes": 725456974,
+              "p95_backlog": 481635,
+              "peak_backlog": 513092,
+              "final_backlog": 513092,
+              "completed": 2504849,
+              "quota_forced_up_minutes": 13
+            }
+          },
+          "210": {
+            "steady": {
+              "worker_minutes": 10080,
+              "ready_minutes": 9982,
+              "queue_job_minutes": 278457031,
+              "p95_backlog": 278887,
+              "peak_backlog": 290799,
+              "final_backlog": 110065,
+              "completed": 2907876,
+              "quota_forced_up_minutes": 0
+            },
+            "reactive": {
+              "worker_minutes": 10080,
+              "ready_minutes": 8244,
+              "queue_job_minutes": 723547970,
+              "p95_backlog": 469903,
+              "peak_backlog": 506707,
+              "final_backlog": 506707,
+              "completed": 2511234,
+              "quota_forced_up_minutes": 11
+            },
+            "moving_average": {
+              "worker_minutes": 10080,
+              "ready_minutes": 8428,
+              "queue_job_minutes": 664905484,
+              "p95_backlog": 445978,
+              "peak_backlog": 482782,
+              "final_backlog": 482782,
+              "completed": 2535159,
+              "quota_forced_up_minutes": 18
+            },
+            "nhits": {
+              "worker_minutes": 10080,
+              "ready_minutes": 8428,
+              "queue_job_minutes": 667393548,
+              "p95_backlog": 447246,
+              "peak_backlog": 484050,
+              "final_backlog": 484050,
+              "completed": 2533891,
+              "quota_forced_up_minutes": 18
+            },
+            "paced_ma": {
+              "worker_minutes": 10080,
+              "ready_minutes": 8360,
+              "queue_job_minutes": 698572535,
+              "p95_backlog": 459979,
+              "peak_backlog": 489534,
+              "final_backlog": 489534,
+              "completed": 2528407,
+              "quota_forced_up_minutes": 19
+            },
+            "paced_nhits": {
+              "worker_minutes": 10080,
+              "ready_minutes": 8359,
+              "queue_job_minutes": 699450089,
+              "p95_backlog": 460390,
+              "peak_backlog": 489945,
+              "final_backlog": 489945,
+              "completed": 2527996,
+              "quota_forced_up_minutes": 19
+            }
+          },
+          "240": {
+            "steady": {
+              "worker_minutes": 11520,
+              "ready_minutes": 11516,
+              "queue_job_minutes": 108237845,
+              "p95_backlog": 138683,
+              "peak_backlog": 146545,
+              "final_backlog": 0,
+              "completed": 3017941,
+              "quota_forced_up_minutes": 0
+            },
+            "reactive": {
+              "worker_minutes": 11520,
+              "ready_minutes": 9648,
+              "queue_job_minutes": 349424708,
+              "p95_backlog": 304210,
+              "peak_backlog": 327283,
+              "final_backlog": 172543,
+              "completed": 2845398,
+              "quota_forced_up_minutes": 28
+            },
+            "moving_average": {
+              "worker_minutes": 11520,
+              "ready_minutes": 9902,
+              "queue_job_minutes": 268488436,
+              "p95_backlog": 270480,
+              "peak_backlog": 293553,
+              "final_backlog": 135643,
+              "completed": 2882298,
+              "quota_forced_up_minutes": 41
+            },
+            "nhits": {
+              "worker_minutes": 11520,
+              "ready_minutes": 9897,
+              "queue_job_minutes": 272238306,
+              "p95_backlog": 271872,
+              "peak_backlog": 294945,
+              "final_backlog": 138620,
+              "completed": 2879321,
+              "quota_forced_up_minutes": 41
+            },
+            "paced_ma": {
+              "worker_minutes": 11520,
+              "ready_minutes": 10736,
+              "queue_job_minutes": 148798785,
+              "p95_backlog": 177857,
+              "peak_backlog": 187699,
+              "final_backlog": 28712,
+              "completed": 2989229,
+              "quota_forced_up_minutes": 74
+            },
+            "paced_nhits": {
+              "worker_minutes": 11520,
+              "ready_minutes": 10744,
+              "queue_job_minutes": 150198415,
+              "p95_backlog": 178808,
+              "peak_backlog": 188650,
+              "final_backlog": 29246,
+              "completed": 2988695,
+              "quota_forced_up_minutes": 73
+            }
+          }
+        }
+      },
+      "test": {
+        "jobs": 1973437,
+        "mae": {
+          "moving_average": 79.5453685674548,
+          "nhits": 78.24452391135013
+        },
+        "budgets": {
+          "180": {
+            "steady": {
+              "worker_minutes": 8640,
+              "ready_minutes": 8638,
+              "queue_job_minutes": 6788564,
+              "p95_backlog": 23442,
+              "peak_backlog": 34845,
+              "final_backlog": 72,
+              "completed": 1973365,
+              "quota_forced_up_minutes": 0
+            },
+            "reactive": {
+              "worker_minutes": 8640,
+              "ready_minutes": 6844,
+              "queue_job_minutes": 89299058,
+              "p95_backlog": 76380,
+              "peak_backlog": 82796,
+              "final_backlog": 52122,
+              "completed": 1921315,
+              "quota_forced_up_minutes": 27
+            },
+            "moving_average": {
+              "worker_minutes": 8640,
+              "ready_minutes": 7674,
+              "queue_job_minutes": 19908651,
+              "p95_backlog": 54952,
+              "peak_backlog": 69077,
+              "final_backlog": 2456,
+              "completed": 1970981,
+              "quota_forced_up_minutes": 55
+            },
+            "nhits": {
+              "worker_minutes": 8640,
+              "ready_minutes": 7621,
+              "queue_job_minutes": 20799848,
+              "p95_backlog": 54952,
+              "peak_backlog": 69077,
+              "final_backlog": 3041,
+              "completed": 1970396,
+              "quota_forced_up_minutes": 54
+            },
+            "paced_ma": {
+              "worker_minutes": 8640,
+              "ready_minutes": 7899,
+              "queue_job_minutes": 8994433,
+              "p95_backlog": 30617,
+              "peak_backlog": 41819,
+              "final_backlog": 1633,
+              "completed": 1971804,
+              "quota_forced_up_minutes": 62
+            },
+            "paced_nhits": {
+              "worker_minutes": 8640,
+              "ready_minutes": 7876,
+              "queue_job_minutes": 9030149,
+              "p95_backlog": 30617,
+              "peak_backlog": 41819,
+              "final_backlog": 1633,
+              "completed": 1971804,
+              "quota_forced_up_minutes": 62
+            }
+          },
+          "210": {
+            "steady": {
+              "worker_minutes": 10080,
+              "ready_minutes": 9982,
+              "queue_job_minutes": 1088295,
+              "p95_backlog": 3811,
+              "peak_backlog": 10102,
+              "final_backlog": 72,
+              "completed": 1973365,
+              "quota_forced_up_minutes": 0
+            },
+            "reactive": {
+              "worker_minutes": 10080,
+              "ready_minutes": 7924,
+              "queue_job_minutes": 19975808,
+              "p95_backlog": 38806,
+              "peak_backlog": 54266,
+              "final_backlog": 10799,
+              "completed": 1962638,
+              "quota_forced_up_minutes": 60
+            },
+            "moving_average": {
+              "worker_minutes": 10080,
+              "ready_minutes": 8570,
+              "queue_job_minutes": 3591065,
+              "p95_backlog": 13876,
+              "peak_backlog": 28696,
+              "final_backlog": 72,
+              "completed": 1973365,
+              "quota_forced_up_minutes": 132
+            },
+            "nhits": {
+              "worker_minutes": 10080,
+              "ready_minutes": 8552,
+              "queue_job_minutes": 3528130,
+              "p95_backlog": 13559,
+              "peak_backlog": 28379,
+              "final_backlog": 72,
+              "completed": 1973365,
+              "quota_forced_up_minutes": 133
+            },
+            "paced_ma": {
+              "worker_minutes": 10080,
+              "ready_minutes": 8525,
+              "queue_job_minutes": 7895219,
+              "p95_backlog": 27974,
+              "peak_backlog": 39117,
+              "final_backlog": 72,
+              "completed": 1973365,
+              "quota_forced_up_minutes": 131
+            },
+            "paced_nhits": {
+              "worker_minutes": 10080,
+              "ready_minutes": 8507,
+              "queue_job_minutes": 7900756,
+              "p95_backlog": 27974,
+              "peak_backlog": 39117,
+              "final_backlog": 72,
+              "completed": 1973365,
+              "quota_forced_up_minutes": 132
+            }
+          },
+          "240": {
+            "steady": {
+              "worker_minutes": 11520,
+              "ready_minutes": 11516,
+              "queue_job_minutes": 29462,
+              "p95_backlog": 0,
+              "peak_backlog": 2216,
+              "final_backlog": 0,
+              "completed": 1973437,
+              "quota_forced_up_minutes": 0
+            },
+            "reactive": {
+              "worker_minutes": 11520,
+              "ready_minutes": 8605,
+              "queue_job_minutes": 12103202,
+              "p95_backlog": 15447,
+              "peak_backlog": 32663,
+              "final_backlog": 10496,
+              "completed": 1962941,
+              "quota_forced_up_minutes": 96
+            },
+            "moving_average": {
+              "worker_minutes": 11520,
+              "ready_minutes": 9913,
+              "queue_job_minutes": 124649,
+              "p95_backlog": 132,
+              "peak_backlog": 5967,
+              "final_backlog": 0,
+              "completed": 1973437,
+              "quota_forced_up_minutes": 224
+            },
+            "nhits": {
+              "worker_minutes": 11520,
+              "ready_minutes": 9868,
+              "queue_job_minutes": 141967,
+              "p95_backlog": 137,
+              "peak_backlog": 6601,
+              "final_backlog": 0,
+              "completed": 1973437,
+              "quota_forced_up_minutes": 224
+            },
+            "paced_ma": {
+              "worker_minutes": 11520,
+              "ready_minutes": 9907,
+              "queue_job_minutes": 106455,
+              "p95_backlog": 141,
+              "peak_backlog": 2711,
+              "final_backlog": 0,
+              "completed": 1973437,
+              "quota_forced_up_minutes": 225
+            },
+            "paced_nhits": {
+              "worker_minutes": 11520,
+              "ready_minutes": 9859,
+              "queue_job_minutes": 129037,
+              "p95_backlog": 159,
+              "peak_backlog": 3167,
+              "final_backlog": 0,
+              "completed": 1973437,
+              "quota_forced_up_minutes": 225
+            }
+          }
+        }
+      }
+    }
+  },
+  "total_test_queue_job_minutes": {
+    "180": {
+      "steady": 728171322,
+      "reactive": 1911090638,
+      "moving_average": 1311307363,
+      "nhits": 1316966002,
+      "paced_ma": 818383001,
+      "paced_nhits": 821689964,
+      "selected": 728171322
+    },
+    "210": {
+      "steady": 446799641,
+      "reactive": 854314747,
+      "moving_average": 738218683,
+      "nhits": 746965210,
+      "paced_ma": 783408604,
+      "paced_nhits": 784319253,
+      "selected": 446799641
+    },
+    "240": {
+      "steady": 229579913,
+      "reactive": 547059092,
+      "moving_average": 421935077,
+      "nhits": 434837166,
+      "paced_ma": 270689223,
+      "paced_nhits": 272279941,
+      "selected": 229579913
+    }
+  }
+}

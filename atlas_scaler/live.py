@@ -9,7 +9,6 @@ from pathlib import Path
 from urllib.parse import urlencode
 from urllib.request import urlopen
 
-from .model import LOOKBACK
 from .policy import target
 
 
@@ -75,12 +74,13 @@ def scale(context, namespace, pool, desired):
 def recommend(model, capacity, prometheus, context, namespace, apply):
     now = time.time()
     minute = int(now//60)
-    _, rows = history(LOOKBACK, minute)
+    _, rows = history(model.lookback, minute)
     prediction = model.predict([int(r[model.pool]) for r in rows], minute)
     depth = queue_depth(prometheus, model.pool, now)
     desired = target(model.pool, depth, prediction, capacity)
     result = dict(minute=minute, pool=model.pool, backlog=depth, desired=desired,
-                  reactive=target(model.pool, depth), arrivals_next_3m=prediction.round(2).tolist())
+                  reactive=target(model.pool, depth))
+    result[f"arrivals_next_{len(prediction)}m"] = prediction.round(2).tolist()
     if apply:
         if int(time.time()//60) != minute:
             raise ValueError("minute changed during observation; rerun with fresh inputs")

@@ -56,12 +56,17 @@ def forecasts(train, test, start, pool):
     return preds, scores
 
 
-def replay(arrivals, forecasts_by_minute, pool, capacity, delay, hourly_budget):
+def replay(arrivals, forecasts_by_minute, pool, capacity, delay, hourly_budget, *,
+           burst_credit=None, steady=False):
     low, high = LIMITS[pool]
     if capacity <= 0 or int(capacity) != capacity or delay < 0:
         raise ValueError("replay requires whole positive capacity and nonnegative delay")
     if hourly_budget is not None and not 60*low <= hourly_budget <= 60*high:
         raise ValueError(f"hourly budget must be between {60*low} and {60*high}")
+    if (steady or burst_credit is not None) and hourly_budget is None:
+        raise ValueError("steady and paced replays need an hourly budget")
+    if burst_credit is not None and (burst_credit < 0 or int(burst_credit) != burst_credit):
+        raise ValueError("burst credit must be a nonnegative whole number of worker-minutes")
     # Each entry is the first minute that provisioned pod can serve.
     pods = [0]*low
     backlog = 0
@@ -70,15 +75,25 @@ def replay(arrivals, forecasts_by_minute, pool, capacity, delay, hourly_budget):
     for i, incoming in enumerate(arrivals):
         if i % 60 == 0:
             block = min(60, len(arrivals)-i)
-            remaining = hourly_budget*block//60 if hourly_budget is not None else None
+            allowance = hourly_budget*block//60 if hourly_budget is not None else None
+            remaining = allowance
         prediction = None if forecasts_by_minute is None else forecasts_by_minute[i]
         desired = target(pool, backlog, prediction, capacity)
         if remaining is not None:
-            left = block - i % 60 - 1
+            elapsed = i % 60 + 1
+            left = block - elapsed
+            if steady:
+                base, extra = divmod(allowance, block)
+                desired = base + int(elapsed <= extra)
             # Reserve credits for remaining minimum replicas and ensure the exact
             # block allowance can still be spent without exceeding maximum replicas.
             floor = max(low, remaining-left*high)
             ceiling = min(high, remaining-left*low)
+            if burst_credit is not None:
+                # Limit how far ahead of proportional spend this policy may go.
+                spent = allowance - remaining
+                paced_limit = allowance * elapsed // block + burst_credit - spent
+                ceiling = min(ceiling, max(low, paced_limit))
             deferred_spend_minutes += desired < floor
             desired = min(ceiling, max(floor, desired))
             remaining -= desired
