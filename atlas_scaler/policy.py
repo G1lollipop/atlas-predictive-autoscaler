@@ -12,8 +12,9 @@ def target(pool, backlog, forecast=None, capacity=None):
     else:
         if not capacity or not isfinite(capacity) or capacity <= 0:
             raise ValueError("capacity must be positive jobs per ready worker-minute")
-        if len(forecast) != HORIZON or any(not isfinite(v) or v < 0 for v in forecast):
+        horizon = len(forecast)
+        if horizon not in (HORIZON, 5) or any(not isfinite(v) or v < 0 for v in forecast):
             raise ValueError("invalid demand forecast")
-        # Size for the busiest forecast minute and clear existing debt in HORIZON minutes.
-        desired = ceil((max(forecast) + backlog / HORIZON) / capacity)
+        # Spread existing debt over the same number of minutes as the forecast.
+        desired = ceil((max(forecast) + backlog / horizon) / capacity)
     return min(high, max(low, desired))

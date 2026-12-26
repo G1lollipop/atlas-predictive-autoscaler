@@ -1,10 +1,93 @@
 # Atlas predictive worker autoscaler
 
-Forecast the next three minutes of task arrivals and size the CPU and GPU worker pools of the [Atlas distributed scheduler](https://github.com/G1lollipop/atlas). The project includes model training, live recommendations, a Kubernetes scale actuator, and an offline experiment that measures backlog at equal worker cost.
+Forecast minute-level task arrivals and size the CPU and GPU worker pools of the [Atlas distributed scheduler](https://github.com/G1lollipop/atlas). The project includes three-minute ridge and five-minute NHITS forecasts, live recommendations, a Kubernetes scale actuator, and paired offline replays that measure backlog at equal worker cost.
 
-On synthetic periodic CPU traffic, three held-out days (one per seed) averaged **4,092 queued job-minutes** with the learned policy, **17,332** with a last-value forecast, and **91,276** with queue-triggered scaling. Each used exactly **5,040 worker-minutes per day**, including startup. GPU results went in the other direction under its tighter budget. These are minute-level simulations.
+On four Azure application cohorts, NHITS had lower five-minute forecast error than a moving average on all four. Mean absolute error across equally long holdouts fell from 92.37 to 79.26 jobs/minute (14.2%). A steady worker schedule nevertheless delivered the lowest cumulative backlog in **12 of 12** equal-budget replays. The test windows contained **9,658,136 invocations**, counted once across the four cohorts. The results below connect forecast accuracy to capacity decisions and local inference latency.
 
-## Reproduce the experiment
+## Selecting a scaling policy under a worker budget
+
+The original experiment used application hash prefix `00`. This follow-up used the next four disjoint prefixes (`01` through `04`), fixed before running the comparison. For each cohort, fit NHITS and calibrate worker capacity on days 1–10. On days 11–12, select the policy with the fewest queued job-minutes for each budget. Freeze that choice and the model weights, then score days 13–14. Every replay starts with an empty queue and two ready workers. All policies pay for a two-minute startup and must spend the same hourly allowance. The three budgets reuse the same test traffic.
+
+| Policy | 180 worker-min/hour | 210 worker-min/hour | 240 worker-min/hour |
+|---|---:|---:|---:|
+| Queue threshold | 1,911.1M | 854.3M | 547.1M |
+| Moving average | 1,311.3M | 738.2M | 421.9M |
+| NHITS | 1,317.0M | 747.0M | 434.8M |
+| Moving average, paced spending | 818.4M | 783.4M | 270.7M |
+| NHITS, paced spending | 821.7M | 784.3M | 272.3M |
+| Steady schedule | **728.2M** | **446.8M** | **229.6M** |
+
+Cells show total queued job-minutes across four cohorts (M = million, lower is better). The validation selector chose steady capacity in all 12 cases. At 210 worker-minutes/hour this reduced total backlog **47.7%** versus the queue trigger, using 10,080 worker-minutes per cohort over 48 hours. This experiment found no additional gain from selecting a policy over always using the steady schedule. [Per-cohort validation and test metrics](atlas_scaler/azure-budget-results.json)
+
+The steady schedule keeps three or four workers running for integer-average budgets. For an average of 3.5, it provisions four in the first half of each hour and three in the second. The paced variants can run six worker-minutes ahead of proportional spend and retain the original hourly accounting. At the middle budget the steady schedule delivered 9,982 ready worker-minutes per cohort, versus 7,900–8,321 for the queue trigger. Frequent restarts consume time before a new worker can serve. These results apply to this CPU replay and its hourly quota. The live Kubernetes adapter enforces replica bounds independently of the offline quota.
+
+```shell
+python -m atlas_scaler.budget_study --archive azure-2019.tar.xz --output atlas_scaler/azure-budget-results.json
+```
+
+## Single-window NHITS inference
+
+Atlas observes one worker pool at a time. The live recommendation path now sends its 60 completed minute bins directly to the fitted PyTorch model. It reuses the Nixtla scaler, weights, and output transformation, avoiding a pandas frame and a Lightning prediction loop on each tick. Training and batched replay still use NeuralForecast.
+
+| Warm CPU forecast, batch size one | Median | P95 |
+|---|---:|---:|
+| NeuralForecast DataFrame prediction | 80.0 ms | 95.2 ms |
+| Direct PyTorch inference | 1.44 ms | 2.11 ms |
+
+On the original Azure cohort (`00`), the reloaded model matched the reference to within 0.00031 jobs/minute across 14,400 forecast values. All 8,640 replica recommendations agreed on a grid of three backlog depths at each of 2,880 decision times. Timings use five warmups and 100 interleaved, paired calls per path on one Windows CPU with two PyTorch threads. They cover in-process model inference only. Database reads, Prometheus requests, Kubernetes calls, and pod startup are outside the timed section. [Machine, versions and raw benchmark summary](atlas_scaler/azure-serving-results.json)
+
+```shell
+python -m atlas_scaler.serving_benchmark --trace azure-work/azure-arrivals.csv --output atlas_scaler/azure-serving-results.json
+```
+
+## Five-minute forecasts on Azure Functions 2019
+
+**Question.** With the same number of provisioned CPU worker-minutes, which strategy leaves the least work waiting across the final two days of the trace?
+
+<!-- azure-2019-results -->
+
+| Policy | Worker-minutes | Queue job-minutes | P95 backlog | Final backlog |
+|---|---:|---:|---:|---:|
+| Queue-triggered | 10,080 | 43,968,933 | 32,338 | 5,792 |
+| Moving average | 10,080 | 3,997,322 | 5,452 | 0 |
+| NHITS | 10,080 | 7,992,256 | 8,595 | 0 |
+| Steady schedule (follow-up control) | 10,080 | 1,706,121 | 3,670 | 0 |
+
+The holdout contained 1,169,181 invocations. Simulated capacity was 151 jobs per ready worker-minute. Five-step MAE was 124.25 for the moving average and 93.27 for NHITS. [Full results and unconstrained replay](atlas_scaler/azure-results.json)
+
+<!-- /azure-2019-results -->
+
+**Workload and split.** The importer verifies the official release SHA-256 and sums minute columns 1–1440 across all functions whose application hash starts with `00`, a fixed cohort chosen independently of demand. It concatenates days 01–14 in numerical order. One recorded invocation maps to one simulated CPU-class Atlas job. Azure records invocations after execution, so this supplies demand timing only. CPU assignment, worker throughput, and pod startup are simulation assumptions. Days 01–12 (17,280 minutes) train NHITS and set worker capacity. Days 13–14 (2,880 minutes) are held out together. [Microsoft dataset and CC BY attribution](https://github.com/Azure/AzurePublicDataset/blob/master/AzureFunctionsDataset2019.md) · [Shahrad et al., *Serverless in the Wild*, USENIX ATC 2020](https://www.usenix.org/conference/atc20/presentation/shahrad)
+
+| Policy | Decision at the start of minute *t* |
+|---|---|
+| Queue-triggered | Use the existing Atlas queue rule, one replica per eight waiting jobs, rounded up. |
+| Moving average | Average the 15 completed bins ending at *t−1* and repeat that estimate across all five horizons. |
+| NHITS | Use 60 completed bins to predict five individual arrival counts. Train once on the prefix with Nixtla NeuralForecast 3.1.2, 200 optimizer steps, seed 7, and MAE loss. Freeze the weights during replay. [NHITS implementation](https://github.com/Nixtla/neuralforecast/blob/v3.1.2/neuralforecast/models/nhits.py) |
+
+Both forecast policies request `ceil((peak five-minute forecast + backlog / 5) / capacity)`. All three start with an empty queue and two ready workers, share the Atlas CPU limits of 2–20, and pay for a two-minute startup. Capacity is the training mean arrivals per minute divided by three, rounded up to at least one job per ready worker-minute. The existing hourly allocator spends exactly 210 worker-minutes per hour (10,080 for the holdout) and can force late spending. The JSON includes an unconstrained replay to show how much the allocator matters. The primary metric sums end-of-minute queue depth. Forecast MAE uses only origins with all five actuals in the holdout, while scaling consumes a forecast at every minute, including the last four.
+
+### Reproduce locally
+
+Use Python 3.11 or 3.12 in a virtual environment. From the repository root, download the original archive (about 136 MiB), then run the fixed protocol. On Windows PowerShell, use `curl.exe` for the download.
+
+```shell
+curl -fL --retry 2 -o azure-2019.tar.xz https://github.com/Azure/AzurePublicDataset/releases/download/dataset-functions-2019/azurefunctions_dataset2019_azurefunctions-dataset2019.tar.xz
+python -m pip install -r atlas_scaler/requirements-nhits.txt
+python -m atlas_scaler.azure --archive azure-2019.tar.xz --work-dir azure-work
+python -m unittest discover -v
+```
+
+The run writes the derived CSV to `azure-work/azure-arrivals.csv`, the raw metrics and dependency versions to `atlas_scaler/azure-results.json`, and the measured table above to this README. To run only the inexpensive baselines or to save a model for the existing live recommendation command, use the individual steps below. The model directory must be new or empty. For a real deployment, train on the corresponding Atlas pool's exported arrivals and measure its service capacity.
+
+```shell
+python -m atlas_scaler import-azure --archive azure-2019.tar.xz --output azure-arrivals.csv
+python -m atlas_scaler benchmark-5m --trace azure-arrivals.csv --baselines-only --output baselines.json
+python -m atlas_scaler benchmark-5m --trace azure-arrivals.csv --model-dir cpu-nhits --output comparison.json
+python -m atlas_scaler recommend --model cpu-nhits --capacity 10 --prometheus http://localhost:9090
+```
+
+## Reproduce the three-minute ridge experiment
 
 Use Python 3.10+ and NumPy. From the repository root, run
 

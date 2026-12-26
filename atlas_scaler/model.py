@@ -23,6 +23,7 @@ def features(history, minute):
 
 @dataclass
 class Forecaster:
+    lookback = LOOKBACK
     pool: str
     trained_until: int  # exclusive, Unix minutes
     center: np.ndarray

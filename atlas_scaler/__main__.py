@@ -22,6 +22,20 @@ def main():
     bench.add_argument("--delay", type=int, default=2, help="whole minutes until a new pod can serve")
     bench.add_argument("--budget", type=int, help="worker-minutes per 60-minute block")
     bench.add_argument("--output", type=Path, help="write full machine-readable results")
+    azure = subs.add_parser("import-azure", help="aggregate the Azure Functions 2019 archive")
+    azure.add_argument("--archive", type=Path, required=True)
+    azure.add_argument("--output", type=Path, required=True)
+    five = subs.add_parser("benchmark-5m", help="replay a chronological holdout with five-minute forecasts")
+    five.add_argument("--trace", type=Path, required=True)
+    five.add_argument("--holdout", type=int, default=2880, help="final minutes reserved for replay")
+    five.add_argument("--pool", choices=LIMITS, default="cpu")
+    five.add_argument("--capacity", type=int, help="jobs per ready worker-minute; default uses training mean / 3, rounded up")
+    five.add_argument("--delay", type=int, default=2)
+    five.add_argument("--budget", type=int, default=210, help="worker-minutes per 60-minute block")
+    five.add_argument("--output", type=Path, required=True)
+    mode = five.add_mutually_exclusive_group()
+    mode.add_argument("--model-dir", type=Path, help="save the fitted NHITS model for recommend")
+    mode.add_argument("--baselines-only", action="store_true", help="run queue and moving-average policies without NeuralForecast")
     export = subs.add_parser("export", help="export completed Atlas minute bins via psql")
     export.add_argument("--minutes", type=int, default=10080)
     export.add_argument("--output", required=True, type=Path)
@@ -38,7 +52,17 @@ def main():
     live.add_argument("--context")
     live.add_argument("--namespace", default="default")
     args = parser.parse_args()
-    if args.command == "export":
+    if args.command == "import-azure":
+        from .azure import export_azure
+        export_azure(args.archive, args.output)
+    elif args.command == "benchmark-5m":
+        from .five_minute import benchmark
+        result = benchmark(args.trace, args.pool, args.holdout, args.capacity, args.budget,
+                           args.delay, args.model_dir, args.baselines_only)
+        args.output.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+        for name, row in result["equal_spend"].items():
+            print(f"{name:15} worker-min={row['worker_minutes']}  queue-job-min={row['queue_job_minutes']}")
+    elif args.command == "export":
         out, _ = history(args.minutes, int(time.time()//60))
         args.output.write_text(out, encoding="utf-8")
     elif args.command == "train":
@@ -49,7 +73,11 @@ def main():
             parser.error("--apply requires an explicit --context")
         if not 0 < args.capacity < float("inf"):
             parser.error("--capacity must be finite and positive")
-        model = Forecaster.load(args.model)
+        if Path(args.model).is_dir():
+            from .five_minute import NHITSForecaster
+            model = NHITSForecaster.load(args.model)
+        else:
+            model = Forecaster.load(args.model)
         while True:
             try:
                 result = recommend(model, args.capacity, args.prometheus,

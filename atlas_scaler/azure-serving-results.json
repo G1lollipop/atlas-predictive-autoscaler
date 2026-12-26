@@ -1,0 +1,31 @@
+{
+  "trace_sha256": "bc2bfa995235a86dff055b178abc8c79332a067825f5f0316465f066f0ef6b41",
+  "windows": 2880,
+  "forecast_values": 14400,
+  "max_absolute_difference": 0.00030517578125,
+  "capacity": 151,
+  "probe_backlogs": [
+    0,
+    151,
+    755
+  ],
+  "matching_replica_targets": 8640,
+  "replica_comparisons": 8640,
+  "warmup_per_path": 5,
+  "trials_per_path": 100,
+  "torch_cpu_threads": 2,
+  "platform": "Windows",
+  "processor": "AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD",
+  "torch": "2.13.0+cu130",
+  "neuralforecast": "3.1.2",
+  "latency_ms": {
+    "reference": {
+      "p50": 79.9989,
+      "p95": 95.192905
+    },
+    "direct": {
+      "p50": 1.4356,
+      "p95": 2.11183
+    }
+  }
+}
