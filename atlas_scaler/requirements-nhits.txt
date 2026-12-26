@@ -1,3 +1,4 @@
 neuralforecast==3.1.2
 numpy>=1.24,<2.3
 pandas>=2,<3
+scipy>=1.10,<2
